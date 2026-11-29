@@ -1,0 +1,18 @@
+from django.db import migrations, models
+import django.db.models.deletion
+
+class Migration(migrations.Migration):
+    initial=True
+    dependencies=[]
+    operations=[
+        migrations.CreateModel(name='Vehicle',fields=[
+            ('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('slug',models.SlugField(unique=True)),('name',models.CharField(max_length=120)),('brand',models.CharField(default='VÉLOCIA',max_length=80)),('category',models.CharField(max_length=50)),('price',models.DecimalField(decimal_places=2,max_digits=12)),('year',models.PositiveIntegerField()),('mileage',models.CharField(max_length=40)),('power',models.CharField(max_length=40)),('torque',models.CharField(max_length=40)),('acceleration',models.CharField(max_length=40)),('top_speed',models.CharField(max_length=40)),('fuel_type',models.CharField(max_length=40)),('transmission',models.CharField(max_length=80)),('drive',models.CharField(max_length=30)),('range',models.CharField(max_length=40)),('engine',models.CharField(blank=True,max_length=120)),('battery',models.CharField(blank=True,max_length=120)),('description',models.TextField()),('cargo_capacity',models.CharField(blank=True,max_length=40)),('featured',models.BooleanField(default=False)),('status',models.CharField(default='Available',max_length=30)),('created_at',models.DateTimeField(auto_now_add=True)),('updated_at',models.DateTimeField(auto_now=True))],options={'ordering':['-year','name']}
+        ),
+        migrations.CreateModel(name='VehicleColor',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('name',models.CharField(max_length=100)),('hex',models.CharField(max_length=20)),('vehicle',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='color_objects',to='vehicles.vehicle'))]),
+        migrations.CreateModel(name='VehicleFeature',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('name',models.CharField(max_length=200)),('category',models.CharField(default='general',max_length=50)),('vehicle',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='feature_objects',to='vehicles.vehicle'))]),
+        migrations.CreateModel(name='VehicleImage',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('url',models.URLField()),('alt_text',models.CharField(blank=True,max_length=255)),('display_order',models.PositiveIntegerField(default=0)),('is_primary',models.BooleanField(default=False)),('vehicle',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='image_objects',to='vehicles.vehicle'))],options={'ordering':['display_order','id']}),
+        migrations.CreateModel(name='VehicleConfiguration',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('category',models.CharField(max_length=50)),('name',models.CharField(max_length=150)),('price_adjustment',models.DecimalField(decimal_places=2,default=0,max_digits=10)),('active',models.BooleanField(default=True)),('vehicle',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='configuration_options',to='vehicles.vehicle'))]),
+        migrations.AddIndex(model_name='vehicle',index=models.Index(fields=['category'],name='vehicles_ve_category_b0d7ad_idx')),
+        migrations.AddIndex(model_name='vehicle',index=models.Index(fields=['fuel_type'],name='vehicles_ve_fuel_ty_4b2a57_idx')),
+        migrations.AddIndex(model_name='vehicle',index=models.Index(fields=['price'],name='vehicles_ve_price_7c4f6d_idx')),
+    ]

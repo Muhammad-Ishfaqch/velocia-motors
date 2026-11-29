@@ -1,0 +1,230 @@
+:root {
+  --velocia-graphite: #0c0d0f;
+  --velocia-graphite-rgb: 12, 13, 15;
+  --velocia-dark: #141619;
+  --velocia-dark-rgb: 20, 22, 25;
+  --velocia-card: #1c1f24;
+  --velocia-card-rgb: 28, 31, 36;
+  --velocia-border: #2a2e35;
+  --velocia-offwhite: #f4f4f2;
+  --velocia-offwhite-rgb: 244, 244, 242;
+  --velocia-muted: #8c929d;
+  --velocia-bronze: #c5a059;
+  --velocia-bronze-hover: #d4af37;
+  --velocia-accent-blue: #3b82f6;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  /* Fallback until Navbar measures its real height on mount; kept in
+     sync afterwards via a ResizeObserver so page content never sits
+     underneath the fixed navbar, however tall it gets. */
+  --navbar-height: 92px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Light theme overrides — activated by <html data-theme="light">   */
+/* Same variable names, swapped values, so every rule that already   */
+/* references a --velocia-* variable flips automatically.            */
+/* ---------------------------------------------------------------- */
+html[data-theme='light'] {
+  --velocia-graphite: #f7f6f3;
+  --velocia-graphite-rgb: 247, 246, 243;
+  --velocia-dark: #ffffff;
+  --velocia-dark-rgb: 255, 255, 255;
+  --velocia-card: #ffffff;
+  --velocia-card-rgb: 255, 255, 255;
+  --velocia-border: #e2e0da;
+  --velocia-offwhite: #16181c;
+  --velocia-offwhite-rgb: 22, 24, 28;
+  --velocia-muted: #6b7078;
+  --velocia-bronze: #a9803f;
+  --velocia-bronze-hover: #8f6b30;
+  --velocia-accent-blue: #2563eb;
+}
+
+* {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-color: var(--velocia-graphite);
+  color: var(--velocia-offwhite);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  selection-background-color: var(--velocia-bronze);
+  selection-color: var(--velocia-graphite);
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--velocia-graphite);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--velocia-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--velocia-bronze);
+}
+
+/* Buttons & Interactive */
+.btn-bronze {
+  background-color: var(--velocia-bronze);
+  color: var(--velocia-graphite);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 0px;
+  border: 1px solid var(--velocia-bronze);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-bronze:hover {
+  background-color: transparent;
+  color: var(--velocia-bronze);
+  border-color: var(--velocia-bronze);
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.2);
+}
+
+.btn-outline-custom {
+  background-color: transparent;
+  color: var(--velocia-offwhite);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 0px;
+  border: 1px solid var(--velocia-border);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-outline-custom:hover {
+  border-color: var(--velocia-offwhite);
+  color: var(--velocia-offwhite);
+  background-color: rgba(var(--velocia-offwhite-rgb), 0.05);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: transparent;
+  border: 1px solid var(--velocia-border);
+  color: var(--velocia-offwhite);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-toggle-btn:hover {
+  border-color: var(--velocia-bronze);
+  color: var(--velocia-bronze);
+}
+
+/* Cards & Containers */
+.velocia-card {
+  background-color: var(--velocia-card);
+  border: 1px solid var(--velocia-border);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  border-radius: 0px;
+}
+.velocia-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--velocia-bronze);
+}
+
+/* Cinematic Image Hover */
+.img-zoom-container {
+  overflow: hidden;
+}
+.img-zoom-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-container:hover img {
+  transform: scale(1.06);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  background-color: var(--velocia-dark) !important;
+  border: 1px solid var(--velocia-border) !important;
+  color: var(--velocia-offwhite) !important;
+  border-radius: 0px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--velocia-bronze) !important;
+  box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.15) !important;
+}
+.form-control::placeholder {
+  color: var(--velocia-muted);
+  opacity: 1;
+}
+
+/* Glass Navbar */
+.navbar-velocia {
+  background-color: rgba(var(--velocia-graphite-rgb), 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--velocia-border);
+}
+
+/* Hero background overlay (replaces inline hardcoded gradient) */
+.hero-bg-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--velocia-graphite-rgb), 1) 0%,
+    rgba(var(--velocia-graphite-rgb), 0.75) 50%,
+    rgba(var(--velocia-graphite-rgb), 0.3) 100%
+  );
+}
+
+/* Hero floating spec bar (replaces inline hardcoded rgba) */
+.hero-spec-bar {
+  background-color: rgba(var(--velocia-dark-rgb), 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* -------------------------------------------------------------- */
+/* Color utility classes — these were referenced throughout the    */
+/* components but never actually defined, so they now map cleanly  */
+/* onto the CSS variables above and repaint correctly per-theme.    */
+/* -------------------------------------------------------------- */
+.text-offwhite { color: var(--velocia-offwhite) !important; }
+.text-bronze   { color: var(--velocia-bronze) !important; }
+.text-muted    { color: var(--velocia-muted) !important; }
+
+.bg-graphite { background-color: var(--velocia-graphite) !important; }
+.bg-dark     { background-color: var(--velocia-dark) !important; }
+.bg-bronze   { background-color: var(--velocia-bronze) !important; }
+
+.border-secondary { border-color: var(--velocia-border) !important; }
+
+/* Links/buttons using text-offwhite should keep visible hover state */
+.btn-link.text-offwhite:hover {
+  color: var(--velocia-bronze) !important;
+}
+
+@keyframes velocia-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: velocia-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes velocia-spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: velocia-spin 0.8s linear infinite;
+}
